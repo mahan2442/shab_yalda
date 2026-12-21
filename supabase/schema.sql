@@ -141,13 +141,13 @@ grant execute on function public.is_festival_admin() to authenticated;
 grant execute on function public.get_my_invite_count() to authenticated;
 grant execute on function public.claim_yalda_invite(uuid,uuid) to anon,authenticated;
 
--- بعد از ثبت‌نام حساب مالک، این بخش را با شماره واقعی حساب مالک تنظیم و اجرا کن.
+ بعد از ثبت‌نام حساب مالک، این بخش را با شماره واقعی حساب مالک تنظیم و اجرا کن.
 -- شماره باید در Auth با قالب +98... ذخیره شده باشد.
--- DO $$
--- DECLARE v_owner uuid;
--- BEGIN
---   SELECT id INTO v_owner FROM auth.users WHERE phone='+989212056983' LIMIT 1;
---   IF v_owner IS NULL THEN RAISE EXCEPTION 'حساب مالک پیدا نشد؛ ابتدا با شماره موبایل ثبت‌نام کن.'; END IF;
---   DELETE FROM public.festival_admins;
---   INSERT INTO public.festival_admins(user_id,role) VALUES(v_owner,'owner');
--- END $$;
+ DO $$
+ DECLARE v_owner uuid;
+ BEGIN
+   SELECT id INTO v_owner FROM auth.users WHERE phone='+989212056983' LIMIT 1;
+   IF v_owner IS NULL THEN RAISE EXCEPTION 'حساب مالک پیدا نشد؛ ابتدا با شماره موبایل ثبت‌نام کن.'; END IF;
+   DELETE FROM public.festival_admins;
+   INSERT INTO public.festival_admins(user_id,role) VALUES(v_owner,'owner');
+ END $$;
