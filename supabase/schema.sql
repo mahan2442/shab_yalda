@@ -146,7 +146,7 @@ grant execute on function public.claim_yalda_invite(uuid,uuid) to anon,authentic
  DO $$
  DECLARE v_owner uuid;
  BEGIN
-   SELECT id INTO v_owner FROM auth.users WHERE phone='+989212056983' LIMIT 1;
+   SELECT id INTO v_owner FROM auth.users WHERE phone='+' LIMIT 1;
    IF v_owner IS NULL THEN RAISE EXCEPTION 'حساب مالک پیدا نشد؛ ابتدا با شماره موبایل ثبت‌نام کن.'; END IF;
    DELETE FROM public.festival_admins;
    INSERT INTO public.festival_admins(user_id,role) VALUES(v_owner,'owner');
